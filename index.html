@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproducción y Alimentación - Fisiopatología</title>
+    <style>
+        :root {
+            --verde-primario: #2a9d8f;
+            --verde-oscuro: #1d6a61;
+            --morado-primario: #7209b7;
+            --morado-claro: #b5179e;
+            --azul-primario: #4361ee;
+            --azul-oscuro: #3f37c9;
+            --naranja-caso: #e76f51;
+            --gris-fondo: #f8f9fa;
+            --blanco: #ffffff;
+            --exito: #2ea44f;
+            --error: #cf222e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--gris-fondo);
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 60px;
+            position: relative;
+        }
+
+        #fondo-animado {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--morado-primario), var(--azul-primario), var(--verde-primario));
+            color: var(--blanco);
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-align: center;
+            text-transform: lowercase;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            backdrop-filter: blur(5px);
+        }
+
+        nav button {
+            background-color: transparent;
+            border: 2px solid transparent;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            color: #555;
+        }
+
+        nav button.active { border-color: currentColor; }
+        nav button:nth-child(1) { color: var(--azul-primario); }
+        nav button:nth-child(1).active { background-color: var(--azul-primario); color: var(--blanco); }
+        nav button:nth-child(2) { color: var(--verde-primario); }
+        nav button:nth-child(2).active { background-color: var(--verde-primario); color: var(--blanco); }
+        nav button:nth-child(3) { color: var(--morado-primario); }
+        nav button:nth-child(3).active { background-color: var(--morado-primario); color: var(--blanco); }
+        nav button:nth-child(4) { color: var(--morado-claro); }
+        nav button:nth-child(4).active { background-color: var(--morado-claro); color: var(--blanco); }
+        nav button:nth-child(5) { color: var(--naranja-caso); }
+        nav button:nth-child(5).active { background-color: var(--naranja-caso); color: var(--blanco); }
+
+        nav button:hover:not(.active) {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .modulo-content {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.93);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            backdrop-filter: blur(2px);
+        }
+
+        .modulo-content.active { display: block; }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 3px solid;
+            padding-bottom: 10px;
+        }
+
+        #modulo1 h2 { color: var(--azul-primario); border-color: var(--azul-primario); }
+        #modulo2 h2 { color: var(--verde-primario); border-color: var(--verde-primario); }
+        #modulo3 h2 { color: var(--morado-primario); border-color: var(--morado-primario); }
+        #modulo4 h2 { color: var(--morado-claro); border-color: var(--morado-claro); }
+        #modulo5 h2 { color: var(--naranja-caso); border-color: var(--naranja-caso); }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 25px 0 15px 0;
+            color: #333;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        li { margin-bottom: 8px; }
+
+        .grid-img {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 25px 0;
+            width: 100%;
+        }
+
+        .modulo-img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            object-fit: cover;
+            border: 1px solid #e0e0e0;
+        }
+
+        .actividades-container {
+            margin-top: 40px;
+            border-top: 2px dashed #ccc;
+            padding-top: 30px;
+        }
+
+        .actividad-box {
+            background-color: rgba(253, 253, 253, 0.95);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .actividad-box h4 {
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.15rem;
+        }
+
+        .opciones-list { list-style: none; margin-left: 0; }
+        .opciones-list li { margin-bottom: 10px; }
+        .opciones-list label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .opciones-list label:hover { background-color: #f5f5f5; }
+
+        .btn-corregir {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        .btn-corregir:hover { background-color: #555; }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: none;
+        }
+        .feedback.correcto {
+            display: block !important;
+            background-color: #dafbe3;
+            color: #2ea44f;
+            border-left: 5px solid #2ea44f;
+        }
+        .feedback.incorrecto {
+            display: block !important;
+            background-color: #ffebe9;
+            color: #cf222e;
+            border-left: 5px solid #cf222e;
+        }
+
+        .relacionar-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .relacionar-concepto {
+            flex: 1;
+            min-width: 200px;
+            background: #f1f3f5;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .relacionar-select {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .sopa-layout {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .sopa-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 38px);
+            grid-template-rows: repeat(12, 38px);
+            gap: 2px;
+            background-color: #bbbbbb;
+            border: 2px solid #bbbbbb;
+            border-radius: 6px;
+            padding: 2px;
+        }
+        .sopa-cell {
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #333;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s ease;
+        }
+        .sopa-cell:hover { background-color: #e3f2fd; }
+        .sopa-cell.selected { background-color: var(--morado-claro); color: white; }
+        .sopa-cell.encontrada-cell { background-color: #dafbe3; color: #2ea44f; }
+
+        .sopa-palabras { min-width: 220px; }
+        .sopa-palabras ul { list-style: none; margin-left: 0; }
+        .sopa-palabras li {
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            border-radius: 4px;
+            background: #eee;
+            font-weight: 600;
+            border-left: 4px solid #ccc;
+        }
+        .sopa-palabras li.encontrada {
+            background-color: #dafbe3;
+            color: #2ea44f;
+            border-left-color: #2ea44f;
+            text-decoration: line-through;
+        }
+
+        .inline-select {
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            margin: 0 5px;
+            font-weight: 600;
+            color: var(--azul-oscuro);
+        }
+
+        .test-repaso-item {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .resultado-global {
+            margin-top: 25px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        /* Estilos específicos para la tabla clínica */
+        .tabla-clinica {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #fff;
+        }
+        .tabla-clinica th, .tabla-clinica td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .tabla-clinica th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fondo-animado"></canvas>
+
+    <header>
+        <h1>Reproducción y Alimentación</h1>
+        <p>joan balaguer, leyre garcía, nerea árboles y natalia gómez</p>
+    </header>
+
+    <nav>
+        <button class="active" onclick="cambiarModulo(1)">Módulo 1: Reproducción</button>
+        <button onclick="cambiarModulo(2)">Módulo 2: Nutrición</button>
+        <button onclick="cambiarModulo(3)">Módulo 3: Interrelación</button>
+        <button onclick="cambiarModulo(4)">Módulo 4: Repaso General</button>
+        <button onclick="cambiarModulo(5)">Módulo 5: Caso Clínico</button>
+    </nav>
+
+    <main>
+        <section id="modulo1" class="modulo-content active">
+            <h2>Módulo 1: Fisiopatología de la Reproducción</h2>
+            <p>La función reproductiva humana está regulada por el <strong>eje hipotálamo-hipófisis-gonadal (HHG)</strong>, un sistema endocrino integrado que responde de forma dinámica a señales endógenas y exógenas. La secreción pulsátil de la hormona liberadora de gonadotropinas (GnRH) por el hipotálamo restaura o estimula la liberación de la hormona luteinizante (LH) y la hormona folículo-estimulante (FSH) en la adenohipófisis.</p>
+            
+            <div class="grid-img">
+                <svg class="modulo-img" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" style="background-color: #ffffff; display: block;">
+                    <defs>
+                        <linearGradient id="gradEje" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4361ee" />
+                            <stop offset="100%" stop-color="#7209b7" />
+                        </linearGradient>
+                        <linearGradient id="gradSOP" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#b5179e" />
+                            <stop offset="100%" stop-color="#7209b7" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="100%" height="100%" fill="#fafafa"/>
+                    <line x1="400" y1="20" x2="400" y2="430" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5 5"/>
+                    <g>
+                        <text x="200" y="40" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#3f37c9" text-anchor="middle">EJE HIPOTÁLAMO-HIPÓFISIS-GONADAL</text>
+                        <rect x="70" y="70" width="260" height="45" rx="8" fill="url(#gradEje)" />
+                        <text x="200" y="98" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">HIPOTÁLAMO</text>
+                        <path d="M 200 115 L 200 150" stroke="#7209b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+                        <text x="215" y="138" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#7209b7">GnRH (Pulsátil)</text>
+                        <rect x="70" y="155" width="260" height="45" rx="8" fill="url(#gradEje)" opacity="0.85" />
+                        <text x="200" y="182" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ADENOHIPÓFISIS</text>
+                        <path d="M 135 200 L 110 250" stroke="#4361ee" stroke-width="3" fill="none"/>
+                        <path d="M 265 200 L 290 250" stroke="#4361ee" stroke-width="3" fill="none"/>
+                        <text x="90" y="235" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="bold" fill="#4361ee">FSH</text>
+                        <text x="295" y="235" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="bold" fill="#4361ee">LH</text>
+                        <circle cx="110" cy="290" r="30" fill="#f1f3f5" stroke="#4361ee" stroke-width="2"/>
+                        <text x="110" y="295" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#333" text-anchor="middle">Ovarios</text>
+                        <circle cx="290" cy="290" r="30" fill="#f1f3f5" stroke="#2a9d8f" stroke-width="2"/>
+                        <text x="290" y="295" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#333" text-anchor="middle">Testículos</text>
+                        <path d="M 80 290 L 40 290 L 40 92 L 65 92" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+                        <path d="M 320 290 L 360 290 L 360 92 L 335 92" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+                    </g>
+                    <g transform="translate(420, 0)">
+                        <text x="180" y="40" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#b5179e">ALTERACIÓN: OVARIO POLIQUÍSTICO (SOP)</text>
+                        <path d="M 60 100 C 20 60, 160 50, 150 110 C 140 150, 40 140, 60 100 Z" fill="#fff0fa" stroke="#b5179e" stroke-width="2.5"/>
+                        <text x="100" y="105" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#b5179e" text-anchor="middle">Quistes</text>
+                        <circle cx="55" cy="85" r="5" fill="#ffffff" stroke="#b5179e" stroke-width="1.5"/>
+                        <circle cx="75" cy="70" r="6" fill="#ffffff" stroke="#b5179e" stroke-width="1.5"/>
+                        <circle cx="105" cy="70" r="5" fill="#ffffff" stroke="#b5179e" stroke-width="1.5"/>
+                        <rect x="180" y="65" width="180" height="65" rx="6" fill="#fff5f5" stroke="#cf222e" stroke-width="1"/>
+                        <text x="190" y="83" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#cf222e">• Hiperandrogenismo</text>
+                        <text x="190" y="101" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#cf222e">• Disfunción Ovulatoria</text>
+                    </g>
+                    <g transform="translate(420, 160)">
+                        <text x="180" y="40" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#2a9d8f">ESPERMATOGÉNESIS Y CÉLULAS</text>
+                        <rect x="20" y="60" width="140" height="110" rx="8" fill="#e8f8f5" stroke="#2a9d8f" stroke-width="2"/>
+                        <g transform="translate(50, 110)">
+                            <ellipse cx="10" cy="10" rx="5" ry="3" fill="#2a9d8f"/>
+                            <path d="M 15 10 Q 25 5 35 12" stroke="#2a9d8f" stroke-width="1.5" fill="none"/>
+                        </g>
+                        <rect x="180" y="60" width="180" height="48" rx="6" fill="#f4fbf9" stroke="#2a9d8f" stroke-width="1"/>
+                        <text x="190" y="78" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#333">Células Sertoli (FSH)</text>
+                        <text x="190" y="96" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#333">Células Leydig (LH)</text>
+                        <rect x="180" y="120" width="180" height="45" rx="6" fill="#2a9d8f"/>
+                        <text x="270" y="147" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">⏱ DURACIÓN: 74 DÍAS</text>
+                    </g>
+                    <g fill="#7209b7">
+                        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                          <path d="M 0 0 L 10 5 L 0 10 z" />
+                        </marker>
+                    </g>
+                </svg>
+            </div>
+
+            <h3>Fisiología Femenina y Alteraciones Comunes</h3>
+            <p>En las mujeres, las gonadotropinas dirigen la foliculogénesis ovárica y la producción de estradiol y progesterona. La maduración folicular óptima es indispensable para la competencia de los ovocitos y la posterior receptividad endometrial. Entre las disfunciones más diagnosticadas en el laboratorio clínico destaca el <strong>Síndrome de Ovario Poliquístico (SOP)</strong>, caracterizado fisiopatológicamente por hiperandrogenismo, disfunción ovulatoria (ovulaciones irregulares o anovulación) y morfología ovárica poliquística, frecuentemente acompañado de alteraciones metabólicas basales.</p>
+
+            <h3>Fisiología Masculina y Espermatogénesis</h3>
+            <p>En el varón, la espermatogénesis ocurre en los túbulos seminíferos y es dependiente de los niveles intratesticulares de testosterona (producida por las células de Leydig bajo el estímulo de la LH) y de la acción de la FSH sobre las células de Sertoli. El proceso completo de diferenciación celular desde espermatogonia hasta espermatozoide maduro toma aproximadamente <strong>74 días</strong>. Las alteraciones en la calidad seminal se evalúan mediante el seminograma clínico, midiendo parámetros críticos como el recuento total, concentración, motilidad progresiva y morfología celular.</p>
+
+            <div class="actividades-container">
+                <h3>Actividades de Evaluación - Módulo 1</h3>
+                <div class="actividad-box" id="m1-act1">
+                    <h4>1. ¿Cuál es la duración aproximada del proceso completo de la espermatogénesis humana en los túbulos seminíferos?</h4>
+                    <ul class="opciones-list">
+                        <li><label><input type="radio" name="m1-p1" value="A"> A) 28 días</label></li>
+                        <li><label><input type="radio" name="m1-p1" value="B"> B) 45 días</label></li>
+                        <li><label><input type="radio" name="m1-p1" value="C"> C) 74 días</label></li>
+                        <li><label><input type="radio" name="m1-p1" value="D"> D) 120 días</label></li>
+                    </ul>
+                    <button class="btn-corregir" onclick="corregirM1Test()">Corregir Pregunta</button>
+                    <div class="feedback" id="m1-f1"></div>
+                </div>
+
+                <div class="actividad-box" id="m1-act2">
+                    <h4>2. Completa los espacios sobre la regulación endocrina de la reproducción:</h4>
+                    <p>
+                        En el testículo, las células de 
+                        <select class="inline-select" id="m1-d1">
+                            <option value="">--selecciona--</option>
+                            <option value="sertoli">Sertoli</option>
+                            <option value="leydig">Leydig</option>
+                        </select> 
+                        producen testosterona bajo el estímulo directo de la hormona
+                        <select class="inline-select" id="m1-d2">
+                            <option value="">--selecciona--</option>
+                            <option value="fsh">FSH</option>
+                            <option value="lh">LH</option>
+                        </select>. 
+                        Por otro lado, en el ovario, el SOP suele cursar con una disfunción de tipo
+                        <select class="inline-select" id="m1-d3">
+                            <option value="">--selecciona--</option>
+                            <option value="anovulatoria">Anovulatoria</option>
+                            <option value="fase_lutea">Fase lútea aislada</option>
+                        </select>.
+                    </p>
+                    <button class="btn-corregir" onclick="corregirM1Desplegables()">Corregir Texto</button>
+                    <div class="feedback" id="m1-f2"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo2" class="modulo-content">
+            <h2>Módulo 2: Nutrición y Patrones Dietéticos</h2>
+            <p>La nutrición molecular estudia cómo los componentes de la dieta actúan como moduladores de vías metabólicas y de expresión génica, dejando atrás la visión simplista del alimento como mero sustrato energético.</p>
+
+            <div class="grid-img">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80" alt="Patrones dietéticos saludables" class="modulo-img">
+            </div>
+
+            <h3>Clasificación Fisiopatológica de los Patrones Dietéticos:</h3>
+            <ul>
+                <li><strong>Dieta Mediterránea (Gold Standard):</strong> Elevada en ácidos grasos monoinsaturados (aceite de oliva), poliinsaturados (omega-3), fibra y antioxidantes. Reductora sistémica de la inflamación.</li>
+                <li><strong>Dieta DASH:</strong> Control tensional. Elevado aporte de potasio, magnesio y calcio, abundantes vegetales y restricción de sodio.</li>
+                <li><strong>Dietas Basadas en Plantas:</strong> Ausencia de proteínas animales. Riesgo de deficiencias clínicas: Vitamina B12, Hierro, Zinc y Vitamina D3.</li>
+                <li><strong>Dieta Cetogénica (Keto):</strong> Restricción extrema de carbohidratos (&lt;50g/día) que induce la síntesis hepática de cuerpos cetónicos.</li>
+                <li><strong>Dieta Occidental (Western Diet):</strong> Rica en carbohidratos refinados, grasas saturadas y grasas trans. Induce resistencia a la insulina.</li>
+            </ul>
+
+            <div class="actividades-container">
+                <h3>Actividades de Evaluación - Módulo 2</h3>
+                <div class="actividad-box" id="m2-act1">
+                    <h4>1. Relaciona cada patrón dietético con su característica fisiopatológica:</h4>
+                    <div class="relacionar-row">
+                        <div class="relacionar-concepto">1. Dieta Cetogénica</div>
+                        <select class="relacionar-select" id="m2-r1">
+                            <option value="">--Selecciona--</option>
+                            <option value="A">Rica en antioxidantes y ácidos grasos monoinsaturados</option>
+                            <option value="B">Induce beta-oxidación masiva y formación de acetoacetato</option>
+                            <option value="C">Alta densidad de grasas trans y carbohidratos refinados</option>
+                        </select>
+                    </div>
+                    <div class="relacionar-row">
+                        <div class="relacionar-concepto">2. Dieta Occidental</div>
+                        <select class="relacionar-select" id="m2-r2">
+                            <option value="">--Selecciona--</option>
+                            <option value="A">Rica en antioxidantes y ácidos grasos monoinsaturados</option>
+                            <option value="B">Induce beta-oxidación masiva y formación de acetoacetato</option>
+                            <option value="C">Alta densidad de grasas trans y carbohidratos refinados</option>
+                        </select>
+                    </div>
+                    <div class="relacionar-row">
+                        <div class="relacionar-concepto">3. Dieta Mediterránea</div>
+                        <select class="relacionar-select" id="m2-r3">
+                            <option value="">--Selecciona--</option>
+                            <option value="A">Rica en antioxidantes y ácidos grasos monoinsaturados</option>
+                            <option value="B">Induce beta-oxidación masiva y formación de acetoacetato</option>
+                            <option value="C">Alta densidad de grasas trans y carbohidratos refinados</option>
+                        </select>
+                    </div>
+                    <button class="btn-corregir" onclick="corregirM2Relacionar()">Corregir Relaciones</button>
+                    <div class="feedback" id="m2-f1"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo3" class="modulo-content">
+            <h2>Módulo 3: Interrelación entre Nutrición y Fertilidad</h2>
+            <p>El estado nutricional y el patrón dietético impactan directamente en la viabilidad gamética y las tasas de éxito reproductivo a través de mecanismos endocrinos y celulares.</p>
+            
+            <div class="grid-img">
+                <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80" alt="Análisis interrelación bioquímica" class="modulo-img">
+            </div>
+
+            <h3>Impacto en la Fertilidad Femenina y Masculina</h3>
+            <p>La Dieta Mediterránea optimiza la calidad embrionaria y las tasas de embarazo. Por el contrario, la Western Diet causa hiperinsulinemia, lo que agrava la producción tecal de andrógenos en mujeres con SOP. En varones, el exceso de ácidos grasos saturados y trans altera la fluidez de la membrana espermática y genera un aumento de las especies reactive de oxígeno (ROS), desencadenando estrés oxidativo celular y fragmentación del ADN espermático.</p>
+
+            <div class="actividades-container">
+                <h3>Actividades de Evaluación - Módulo 3</h3>
+                <p style="margin-bottom: 20px;">Encuentra las 5 palabras clave de la interrelación metabólica haciendo clic en sus letras correspondientes: <strong>SOP, ROS, EMBARAZO, TESTOSTERONA, LIPIDOS</strong>.</p>
+                
+                <div class="sopa-layout">
+                    <div class="sopa-grid" id="sopaGrid"></div>
+                    <div class="sopa-palabras">
+                        <ul id="listaPalabras">
+                            <li id="p-SOP">SOP</li>
+                            <li id="p-ROS">ROS</li>
+                            <li id="p-EMBARAZO">EMBARAZO</li>
+                            <li id="p-TESTOSTERONA">TESTOSTERONA</li>
+                            <li id="p-LIPIDOS">LIPIDOS</li>
+                        </ul>
+                        <button class="btn-corregir" style="margin-top:20px;" onclick="verificarSopa()">Verificar Sopa de Letras</button>
+                        <div class="feedback" id="m3-f1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo4" class="modulo-content">
+            <h2>Módulo 4: Test de Repaso General</h2>
+            <p>Evaluación final integradora que consta de 10 preguntas tipo test sobre los conceptos analizados a lo largo de los módulos.</p>
+
+            <div id="test-repaso-container"></div>
+
+            <button class="btn-corregir" style="font-size: 1.2rem; padding: 12px 30px;" onclick="corregirTestGeneral()">Enviar y Evaluar Test Completo</button>
+            <div class="resultado-global" id="resultado-global-box"></div>
+        </section>
+
+        <section id="modulo5" class="modulo-content">
+            <h2>Módulo 5: Caso Clínico Integrador</h2>
+            <p><strong>Anamnesis y Presentación del Caso:</strong> Paciente mujer de 28 años acude a la consulta clínica derivada por ginecología debido a infertilidad primaria de 18 meses de evolución y ciclos menstruales marcadamente irregulares (oligomenorrea con periodos de 45 a 60 días). En la exploración física se observa un IMC de 29.5 kg/m², signos de hirsutismo moderado en la escala de Ferriman-Gallwey y acantosis nigricans en la región posterior del cuello. Refiere un patrón alimentario basado principalmente en comidas procesadas, harinas refinadas y refrescos azucarados (Western Diet).</p>
+            
+            <h3>Analítica de Laboratorio (Fase Folicular Temprana):</h3>
+            <table class="tabla-clinica">
+                <thead>
+                    <tr>
+                        <th>Parámetro analizado</th>
+                        <th>Resultado obtenido</th>
+                        <th>Rango de referencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Hormona Luteinizante (LH)</td>
+                        <td>14.2 mUI/mL</td>
+                        <td>2.0 - 10.0 mUI/mL</td>
+                    </tr>
+                    <tr>
+                        <td>Hormona Folículo-Estimulante (FSH)</td>
+                        <td>4.5 mUI/mL</td>
+                        <td>3.0 - 10.0 mUI/mL</td>
+                    </tr>
+                    <tr>
+                        <td>Testosterona Total</td>
+                        <td>85 ng/dL</td>
+                        <td>15 - 70 ng/dL</td>
+                    </tr>
+                    <tr>
+                        <td>Insulina Basal</td>
+                        <td>24 µUI/mL</td>
+                        <td>2.0 - 12.0 µUI/mL</td>
+                    </tr>
+                    <tr>
+                        <td>Glucosa en Ayunas</td>
+                        <td>104 mg/dL</td>
+                        <td>70 - 100 mg/dL</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="actividades-container">
+                <h3>Preguntas de Análisis Clínico</h3>
+                
+                <div class="actividad-box">
+                    <h4>1. Basándote en la sintomatología, los rangos del eje HHG (relación LH/FSH > 2.5) y el hiperandrogenismo analítico, ¿cuál es el diagnóstico fisiopatológico principal de la paciente?</h4>
+                    <ul class="opciones-list">
+                        <li><label><input type="radio" name="m5-p1" value="A"> A) Menopausia precoz por fallo ovárico</label></li>
+                        <li><label><input type="radio" name="m5-p1" value="B"> B) Síndrome de Ovario Poliquístico (SOP)</label></li>
+                        <li><label><input type="radio" name="m5-p1" value="C"> C) Hipogonadismo hipogonadotropo</label></li>
+                    </ul>
+                </div>
+
+                <div class="actividad-box">
+                    <h4>2. ¿Qué mecanismo bioquímico conecta de forma directa su patrón dietético (Western Diet) con la acantosis nigricans y el empeoramiento de su cuadro reproductivo?</h4>
+                    <ul class="opciones-list">
+                        <li><label><input type="radio" name="m5-p2" value="A"> A) La hiperinsulinemia estimula la proliferación de queratinocitos y la sobreproducción tecal de andrógenos.</label></li>
+                        <li><label><input type="radio" name="m5-p2" value="B"> B) El déficit de carbohidratos complejos produce una cetosis severa que bloquea los receptores ováricos.</label></li>
+                        <li><label><input type="radio" name="m5-p2" value="C"> C) El consumo elevado de sodio suprime la secreción basal de LH en la hipófisis anterior.</label></li>
+                    </ul>
+                </div>
+
+                <div class="actividad-box">
+                    <h4>3. ¿Cuál sería la intervención nutricional prioritaria con mayor respaldo científico para optimizar su fertilidad y sensibilidad insulínica?</h4>
+                    <ul class="opciones-list">
+                        <li><label><input type="radio" name="m5-p3" value="A"> A) Dieta restrictiva basada en plantas sin suplementación</label></li>
+                        <li><label><input type="radio" name="m5-p3" value="B"> B) Implementación de una Dieta Mediterránea baja en carga glucémica</label></li>
+                        <li><label><input type="radio" name="m5-p3" value="C"> C) Restricción estricta de sodio e incremento masivo de calcio lácteo</label></li>
+                    </ul>
+                </div>
+
+                <button class="btn-corregir" style="font-size: 1.1rem;" onclick="corregirCasoClinico()">Evaluar Caso Clínico</button>
+                <div class="feedback" id="m5-feedback-box"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ==========================================
+        // EFECTO CANVAS: BURBUJAS Y CROMOSOMAS
+        // ==========================================
+        const canvas = document.getElementById('fondo-animado');
+        const ctx = canvas.getContext('2d');
+        let elementos = [];
+
+        function ajustarCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', ajustarCanvas);
+        ajustarCanvas();
+
+        class ElementoFlotante {
+            constructor(tipo) {
+                this.tipo = tipo;
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.radio = Math.random() * 15 + 10;
+                this.velocidadY = -(Math.random() * 0.8 + 0.4);
+                this.velocidadX = Math.random() * 0.4 - 0.2;
+                this.opacidad = Math.random() * 0.15 + 0.05;
+                this.angulo = Math.random() * Math.PI * 2;
+                this.velocidadRotacion = Math.random() * 0.02 - 0.01;
+            }
+            actualizar() {
+                this.y += this.velocidadY;
+                this.x += this.velocidadX;
+                this.angulo += this.velocidadRotacion;
+                if (this.y < -50) {
+                    this.y = canvas.height + 50;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            dibujar() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angulo);
+                if (this.tipo === 'burbuja') {
+                    ctx.beginPath(); ctx.arc(0, 0, this.radio, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(67, 97, 238, ${this.opacidad})`;
+                    ctx.strokeStyle = `rgba(181, 23, 158, ${this.opacidad * 1.5})`;
+                    ctx.lineWidth = 1.5; ctx.fill(); ctx.stroke();
+                } else if (this.tipo === 'cromosomaX') {
+                    ctx.strokeStyle = `rgba(114, 9, 183, ${this.opacidad * 1.8})`;
+                    ctx.lineWidth = this.radio * 0.3; ctx.lineCap = 'round';
+                    ctx.beginPath(); ctx.moveTo(-this.radio*0.6, -this.radio); ctx.lineTo(this.radio*0.6, this.radio); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(this.radio*0.6, -this.radio); ctx.lineTo(-this.radio*0.6, this.radio); ctx.stroke();
+                } else if (this.tipo === 'cromosomaY') {
+                    ctx.strokeStyle = `rgba(42, 157, 143, ${this.opacidad * 1.8})`;
+                    ctx.lineWidth = this.radio * 0.3; ctx.lineCap = 'round';
+                    ctx.beginPath(); ctx.moveTo(-this.radio*0.6, -this.radio); ctx.lineTo(0, 0); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, this.radio); ctx.stroke();
+                }
+                ctx.restore();
+            }
+        }
+
+        function inicializarFondo() {
+            elementos = [];
+            for (let i = 0; i < 35; i++) {
+                const t = ['burbuja', 'cromosomaX', 'cromosomaY'][Math.floor(Math.random()*3)];
+                elementos.push(new ElementoFlotante(t));
+            }
+        }
+        function animarFondo() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            elementos.forEach(el => { el.actualizar(); el.dibujar(); });
+            requestAnimationFrame(animarFondo);
+        }
+        inicializarFondo();
+        animarFondo();
+
+        function cambiarModulo(num) {
+            document.querySelectorAll('.modulo-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
+            document.getElementById(`modulo${num}`).classList.add('active');
+            document.querySelectorAll('nav button')[num-1].classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // ==========================================
+        // CORRECCIONES MÓDULO 1 Y MÓDULO 2
+        // ==========================================
+        function corregirM1Test() {
+            const r1 = document.querySelector('input[name="m1-p1"]:checked');
+            const f = document.getElementById('m1-f1');
+            if(!r1) { alert("Selecciona una respuesta."); return; }
+            if(r1.value === "C") { f.className = "feedback correcto"; f.innerText = "¡Correcto! Tarda 74 días de promedio."; }
+            else { f.className = "feedback incorrecto"; f.innerText = "Incorrecto, es la opción C (74 días)."; }
+        }
+
+        function corregirM1Desplegables() {
+            const d1 = document.getElementById('m1-d1').value;
+            const d2 = document.getElementById('m1-d2').value;
+            const d3 = document.getElementById('m1-d3').value;
+            const f = document.getElementById('m1-f2');
+            if(!d1 || !d2 || !d3) { alert("Completa todas las opciones."); return; }
+            if(d1 === "leydig" && d2 === "lh" && d3 === "anovulatoria") {
+                f.className = "feedback correcto"; f.innerText = "¡Excelente! Todo es correcto.";
+            } else { f.className = "feedback incorrecto"; f.innerText = "Incorrecto. Repasa la teoría celular."; }
+        }
+
+        function corregirM2Relacionar() {
+            const r1 = document.getElementById('m2-r1').value;
+            const r2 = document.getElementById('m2-r2').value;
+            const r3 = document.getElementById('m2-r3').value;
+            const f = document.getElementById('m2-f1');
+            if(!r1 || !r2 || !r3) { alert("Relaciona todas las opciones."); return; }
+            if(r1 === "B" && r2 === "C" && r3 === "A") {
+                f.className = "feedback correcto"; f.innerText = "¡Correcto! Relaciones emparejadas con precisión.";
+            } else { f.className = "feedback incorrecto"; f.innerText = "Incorrecto. Revisa las características de cada dieta."; }
+        }
+
+        // ==========================================
+        // GENERACIÓN Y LÓGICA DE LA SOPA DE LETRAS (MÓDULO 3)
+        // ==========================================
+        const matrizSopa = [
+            ['T','E','S','T','O','S','T','E','R','O','N','A'],
+            ['X','F','L','I','P','I','D','O','S','G','B','V'],
+            ['A','W','E','M','B','A','R','A','Z','O','C','Q'],
+            ['Z','Q','M','N','P','S','O','P','J','K','L','R'],
+            ['M','U','A','X','Y','Z','W','R','O','S','T','R'],
+            ['K','V','B','R','O','S','H','T','I','K','L','M'],
+            ['O','P','Q','W','R','T','E','M','A','U','I','O'],
+            ['A','B','C','D','F','R','G','H','I','J','K','L'],
+            ['Z','X','Y','W','V','U','T','S','R','Q','P','O'],
+            ['M','N','O','P','Q','R','S','T','U','V','W','X'],
+            ['I','N','T','E','R','R','E','L','A','C','I','O'],
+            ['F','I','S','I','O','P','A','T','O','L','O','G']
+        ];
+
+        const solucionesSopa = {
+            'SOP': [[3,5], [3,6], [3,7]],
+            'ROS': [[4,7], [4,8], [4,9]],
+            'EMBARAZO': [[2,2], [2,3], [2,4], [2,5], [2,6], [2,7], [2,8], [2,9]],
+            'TESTOSTERONA': [[0,0], [0,1], [0,2], [0,3], [0,4], [0,5], [0,6], [0,7], [0,8], [0,9], [0,10], [0,11]],
+            'LIPIDOS': [[1,2], [1,3], [1,4], [1,5], [1,6], [1,7], [1,8]]
+        };
+
+        let celdasSeleccionadas = [];
+
+        function inicializarSopaLetras() {
+            const grid = document.getElementById('sopaGrid');
+            grid.innerHTML = '';
+            for (let r = 0; r < 12; r++) {
+                for (let c = 0; c < 12; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'sopa-cell';
+                    cell.textContent = matrizSopa[r][c];
+                    cell.dataset.row = r;
+                    cell.dataset.col = c;
+                    cell.addEventListener('click', () => ordenarSeleccionCelda(cell, r, c));
+                    grid.appendChild(cell);
+                }
+            }
+        }
+
+        function ordenarSeleccionCelda(cell, r, c) {
+            const index = celdasSeleccionadas.findIndex(item => item.r === r && item.c === c);
+            if(index > -1) {
+                celdasSeleccionadas.splice(index, 1);
+                cell.classList.remove('selected');
+            } else {
+                celdasSeleccionadas.push({r, c, el: cell});
+                cell.classList.add('selected');
+            }
+        }
+
+        function verificarSopa() {
+            let aciertos = 0;
+            const f = document.getElementById('m3-f1');
+
+            for (let palabra in solucionesSopa) {
+                const coordenadas = solucionesSopa[palabra];
+                let coincidenTodas = coordenadas.every(coord => 
+                    celdasSeleccionadas.some(sel => sel.r === coord[0] && sel.c === coord[1])
+                );
+
+                if (coincidenTodas) {
+                    document.getElementById(`p-${palabra}`).classList.add('encontrada');
+                    coordenadas.forEach(coord => {
+                        const cellNode = document.querySelector(`[data-row="${coord[0]}"][data-col="${coord[1]}"]`);
+                        if(cellNode) cellNode.classList.add('encontrada-cell');
+                    });
+                    aciertos++;
+                }
+            }
+
+            if(aciertos === 5) {
+                f.className = "feedback correcto"; f.innerText = "¡Fantástico! Has descubierto las 5 palabras metabólicas.";
+            } else {
+                f.className = "feedback incorrecto"; f.innerText = `Has validado los caracteres de ${aciertos} de 5 palabras. ¡Sigue buscando!`;
+            }
+        }
+
+        // ==========================================
+        // GENERACIÓN DINÁMICA DE LAS 10 PREGUNTAS (MÓDULO 4)
+        // ==========================================
+        const bancoPreguntas = [
+            {
+                q: "1. ¿Qué estructura secretora se encarga de liberar la hormona GnRH de forma pulsátil?",
+                op: ["A) Adenohipófisis", "B) Neurohipófisis", "C) Hipotálamo", "D) Epífisis"],
+                ans: "C"
+            },
+            {
+                q: "2. Las células de Sertoli están reguladas de manera directa y primordial por la hormona:",
+                op: ["A) LH", "B) FSH", "C) Prolactina", "D) HCG"],
+                ans: "B"
+            },
+            {
+                q: "3. ¿Cuál de las siguientes manifestaciones NO forma parte de los criterios diagnósticos comunes del SOP?",
+                op: ["A) Hiperandrogenismo clínico o bioquímico", "B) Oligo-anovulación cronificada", "C) Presencia de ovarios poliquísticos por ecografía", "D) Hiposecreción severa de LH"],
+                ans: "D"
+            },
+            {
+                q: "4. ¿Cuál es el principal tipo de ácido graso abundante en el Aceite de Oliva Virgen Extra (patrón Mediterráneo)?",
+                op: ["A) Ácido graso trans", "B) Ácido graso saturado", "C) Ácido graso monoinsaturado (ácido oleico)", "D) Ácido graso de cadena corta"],
+                ans: "C"
+            },
+            {
+                q: "5. ¿Qué deficiencia vitamínica crítica monitoriza el laboratorio clínico con mayor frecuencia en pacientes vegetarianos/veganos estrictos no suplementados?",
+                op: ["A) Vitamina C", "B) Vitamina B12 (Cobalamina)", "C) Vitamina K", "D) Vitamina B1 (Tiamina)"],
+                ans: "B"
+            },
+            {
+                q: "6. La Dieta Cetogénica induce una reprogramación mitocondrial encaminada a la síntesis de:",
+                op: ["A) Carbohidratos refinados", "B) Glucógeno muscular masivo", "C) Cuerpos cetónicos como el acetoacetato", "D) Ácidos grasos trans"],
+                ans: "C"
+            },
+            {
+                q: "7. ¿Qué efecto bioquímico produce la Western Diet en la membrana del espermatozoide?",
+                op: ["A) Incrementa su fluidez y viabilidad", "B) Reduce los niveles locales de especies reactivas de oxígeno", "C) Altera su fluidez debido a la incorporación de grasas saturadas y trans", "D) Bloquea la formación de espermatogonias"],
+                ans: "C"
+            },
+            {
+                q: "8. ¿Cómo repercute la resistencia a la insulina inducida por la dieta occidental sobre la gónada femenina?",
+                op: ["A) Inhibe por completo la secreción basal de estrógenos", "B) Estimula la sobreproducción de andrógenos por las células tecales", "C) Disminuye drásticamente los pulsos de GnRH", "D) Atrofia directamente las trompas de Falopio"],
+                ans: "B"
+            },
+            {
+                q: "9. Los xenobióticos de ganadería intensiva presentes en carnes procesadas pueden actuar como:",
+                op: ["A) Potenciadores puros de la espermatogénesis", "B) Disruptores endocrinos de acción estrogénica", "C) Activadores directos de las células de Leydig", "D) Suplementos de zinc biodisponible"],
+                ans: "B"
+            },
+            {
+                q: "10. ¿Cuál es el tiempo medio requerido para completar el ciclo espermatogénico en el ser humano?",
+                op: ["A) 28 días", "B) 45 días", "C) 74 días", "D) 150 días"],
+                ans: "C"
+            }
+        ];
+
+        function generarTestRepaso() {
+            const container = document.getElementById('test-repaso-container');
+            container.innerHTML = '';
+
+            bancoPreguntas.forEach((p, idx) => {
+                const item = document.createElement('div');
+                item.className = 'test-repaso-item';
+
+                const titulo = document.createElement('h4');
+                titulo.textContent = p.q;
+                item.appendChild(titulo);
+
+                const lista = document.createElement('ul');
+                lista.className = 'opciones-list';
+
+                p.op.forEach(opcion => {
+                    const li = document.createElement('li');
+                    const label = document.createElement('label');
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `test-p${idx}`;
+                    input.value = opcion.charAt(0);
+
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(' ' + opcion));
+                    li.appendChild(label);
+                    lista.appendChild(li);
+                });
+
+                item.appendChild(lista);
+                container.appendChild(item);
+            });
+        }
+
+        function corregirTestGeneral() {
+            let correctas = 0;
+            let respondidas = 0;
+
+            bancoPreguntas.forEach((p, idx) => {
+                const checkedOpt = document.querySelector(`input[name="test-p${idx}"]:checked`);
+                if(checkedOpt) {
+                    respondidas++;
+                    if(checkedOpt.value === p.ans) {
+                        correctas++;
+                    }
+                }
+            });
+
+            if(respondidas < bancoPreguntas.length) {
+                alert(`Has respondido ${respondidas} de 10 preguntas. Completa todo el test antes de enviar.`);
+                return;
+            }
+
+            const box = document.getElementById('resultado-global-box');
+            box.style.display = "block";
+            
+            if(correctas >= 7) {
+                box.style.backgroundColor = "#dafbe3";
+                box.style.color = "#2ea44f";
+                box.innerText = `¡Test Superado! Calificación: ${correctas} / 10 respuestas correctas. Demuestras un excelente dominio clínico de la materia.`;
+            } else {
+                box.style.backgroundColor = "#ffebe9";
+                box.style.color = "#cf222e";
+                box.innerText = `Calificación: ${correctas} / 10. No se ha alcanzado la nota mínima de aprobado (7/10). Revisa las lecturas fisiopatológicas de los módulos anteriores.`;
+            }
+            box.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // LÓGICA DE CORRECCIÓN PARA EL MÓDULO 5
+        // ==========================================
+        function corregirCasoClinico() {
+            const ans1 = document.querySelector('input[name="m5-p1"]:checked');
+            const ans2 = document.querySelector('input[name="m5-p2"]:checked');
+            const ans3 = document.querySelector('input[name="m5-p3"]:checked');
+            const fb = document.getElementById('m5-feedback-box');
+
+            if(!ans1 || !ans2 || !ans3) {
+                alert("Por favor, responde a las 3 preguntas del análisis del caso clínico.");
+                return;
+            }
+
+            if(ans1.value === "B" && ans2.value === "A" && ans3.value === "B") {
+                fb.className = "feedback correcto";
+                fb.innerText = "¡Resolución Perfecta! Has identificado correctamente el SOP a través de los criterios hormonales analíticos. Además, comprendes con precisión el impacto fisiopatológico de la hiperinsulinemia en la síntesis de andrógenos tecales y el éxito del abordaje basado en el patrón Mediterráneo.";
+            } else {
+                fb.className = "feedback incorrecto";
+                fb.innerText = "Revisión clínica sugerida: Al menos una de las respuestas es incorrecta. Evalúa con atención la relación LH/FSH obtenida de la analítica, el rol estimulador de la insulina sobre la teca ovárica y las pautas alimentarias de bajo índice glucémico explicadas en el Módulo 3.";
+            }
+            fb.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onload = function() {
+            inicializarSopaLetras();
+            generarTestRepaso();
+        };
+    </script>
+</body>
+</html>
